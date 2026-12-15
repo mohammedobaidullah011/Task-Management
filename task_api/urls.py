@@ -4,8 +4,9 @@ from tasks import views
 
 
 urlpatterns = [
-    path("", views.home, name="home"),
-    path("tasks/create/", views.create_task, name="create_task"),
-    path("tasks/<int:task_id>/", views.view_task, name="view_task"),
-    path("tasks/", views.view_all_tasks, name="view_all_tasks"),
+    path("", views.home),
+    path("api/docs/", views.swagger_ui),
+    path("api/schema/", views.api_schema),
+    path("api/tasks/", views.task_list),
+    path("api/tasks/<int:task_id>/", views.task_detail),
 ]

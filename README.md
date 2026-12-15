@@ -1,6 +1,6 @@
 # Task Management REST API
 
-A RESTful API built using Python, Django, Django REST Framework, and PostgreSQL to manage tasks efficiently.
+A JSON API built using Django and PostgreSQL to manage tasks efficiently.
 
 ## Features
 
@@ -9,15 +9,14 @@ A RESTful API built using Python, Django, Django REST Framework, and PostgreSQL 
 - Search tasks by title.
 - Pagination for task listing.
 - Input validation and error handling.
-- Interactive API documentation using Swagger UI.
+- Swagger UI API documentation.
 
 ## Tech Stack
 
 - Python
 - Django
-- Django REST Framework
+- Uvicorn
 - PostgreSQL
-- drf-spectacular (Swagger UI and OpenAPI documentation)
 
 ## Project Structure
 
@@ -25,7 +24,7 @@ A RESTful API built using Python, Django, Django REST Framework, and PostgreSQL 
 task-management-rest-api/
 ├── task_api/
 ├── tasks/
-├── manage.py
+├── main.py
 ├── requirements.txt
 ├── README.md
 └── .gitignore
@@ -60,43 +59,43 @@ pip install -r requirements.txt
 
 ## Database Configuration
 
-Create a PostgreSQL database and configure your database credentials using environment variables in a `.env` file.
-
-Do not commit your `.env` file to GitHub.
+Set the `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, and `DB_PORT` environment
+variables before starting the app. PostgreSQL must be running and the database
+must already exist. Do not commit credentials to GitHub.
 
 ## Run Migrations
 
 ```bash
-python manage.py makemigrations
-python manage.py migrate
+python -m django migrate --settings=task_api.settings
 ```
 
 ## Start Development Server
 
 ```bash
-python manage.py runserver
+uvicorn main:app --reload
 ```
 
-## API Documentation
+The app is served at `http://127.0.0.1:8000/`.
 
-Swagger UI:
+Swagger UI: `http://127.0.0.1:8000/api/docs/`
 
-`http://127.0.0.1:8000/api/docs/`
-
-OpenAPI Schema:
-
-`http://127.0.0.1:8000/api/schema/`
+OpenAPI schema: `http://127.0.0.1:8000/api/schema/`
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | /api/tasks/ | List all tasks |
+| GET | /api/tasks/ | List tasks; supports `status`, `priority`, `search`, `page`, and `page_size` query parameters |
 | POST | /api/tasks/ | Create a task |
 | GET | /api/tasks/{id}/ | Retrieve a task |
 | PUT | /api/tasks/{id}/ | Update a task |
 | PATCH | /api/tasks/{id}/ | Partially update a task |
 | DELETE | /api/tasks/{id}/ | Delete a task |
+
+Task fields: `title` (required, up to 200 characters), `description`, `status`
+(`pending`, `in_progress`, or `completed`), and `priority` (`low`, `medium`, or
+`high`). Requests that create or update tasks must use
+`Content-Type: application/json`.
 
 ## Purpose
 
